@@ -32,7 +32,13 @@
     enabled: false
   when: ansible_os_family == "Debian"
 
-- name: Install networkd-dispatcher service (Run networkd-dispatcher)
+- name: Ensure networkd-dispatcher is installed
+  ansible.builtin.package:
+    name: networkd-dispatcher
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Enable networkd-dispatcher service (Run networkd-dispatcher)
   ansible.builtin.systemd:
     name: networkd-dispatcher
     state: started
